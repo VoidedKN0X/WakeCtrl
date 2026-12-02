@@ -1,5 +1,6 @@
 package com.vknxworks.wakectrl.ui.wake
 
+import com.vknxworks.wakectrl.ui.theme.PulseRingHero
 import android.Manifest
 import android.bluetooth.BluetoothManager
 import android.content.Intent
@@ -142,32 +143,28 @@ fun WakeScreen() {
 
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState())) {
         TabTitle(stringResource(R.string.tab_wake))
-        CtrlHeroCard(
-            label = stringResource(R.string.hero_label),
-            meta = status.method?.let { stringResource(methodLabel(it)) },
-            modifier = Modifier.padding(horizontal = Gutter),
-            onClick = ::toggle,
-        ) {
-            Text(
-                stringResource(if (status.active) R.string.state_on else R.string.state_off),
-                style = CtrlType.Hero,
-                color = CtrlColors.Text,
-            )
-            Spacer(Modifier.height(6.dp))
-            val detail = when {
-                status.stoodDown -> stringResource(R.string.detail_stood_down)
-                status.heatStopped -> stringResource(R.string.detail_heat, com.vknxworks.wakectrl.wake.formatCelsius(status.batteryTenths ?: 0))
-                status.pocketPaused -> stringResource(R.string.detail_pocket)
-                status.manual && status.manualUntil > 0 -> stringResource(R.string.detail_left, formatDuration(status.manualUntil - now))
-                status.active -> stringResource(R.string.detail_because, status.reasons.map { reasonLabel(it) }.joinToString())
-                settings.anyAutomation -> stringResource(R.string.detail_watching)
-                else -> stringResource(R.string.detail_off)
-            }
-            Text(detail, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Text)
-            status.triggerApp?.let { pkg ->
-                Text(appLabel(context.packageManager, pkg), style = CtrlType.Data, color = CtrlColors.Text)
-            }
+        // Pulse: on or off (or the time left on a timer) inside one glowing ring, lit while the screen is held.
+        val timed = status.manual && status.manualUntil > 0
+        val detail = when {
+            status.stoodDown -> stringResource(R.string.detail_stood_down)
+            status.heatStopped -> stringResource(R.string.detail_heat, com.vknxworks.wakectrl.wake.formatCelsius(status.batteryTenths ?: 0))
+            status.pocketPaused -> stringResource(R.string.detail_pocket)
+            timed -> stringResource(R.string.detail_left, formatDuration(status.manualUntil - now))
+            status.active -> stringResource(R.string.detail_because, status.reasons.map { reasonLabel(it) }.joinToString())
+            settings.anyAutomation -> stringResource(R.string.detail_watching)
+            else -> stringResource(R.string.detail_off)
         }
+        PulseRingHero(
+            value = if (timed) formatDuration((status.manualUntil - now).coerceAtLeast(0)) else stringResource(if (status.active) R.string.state_on else R.string.state_off),
+            label = stringResource(R.string.hero_label),
+            fraction = if (status.active) 1f else 0f,
+            line = detail,
+            sub = listOfNotNull(
+                status.method?.let { stringResource(methodLabel(it)) },
+                status.triggerApp?.let { appLabel(context.packageManager, it) },
+            ).joinToString(", ").ifBlank { null },
+            onClick = ::toggle,
+        )
         Spacer(Modifier.height(16.dp))
         CtrlButton(
             stringResource(if (status.manual) R.string.turn_off else R.string.turn_on),
