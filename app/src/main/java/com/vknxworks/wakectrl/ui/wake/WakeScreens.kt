@@ -151,7 +151,7 @@ fun WakeScreen() {
             Text(
                 stringResource(if (status.active) R.string.state_on else R.string.state_off),
                 style = CtrlType.Hero,
-                color = CtrlColors.OnAccent,
+                color = CtrlColors.Text,
             )
             Spacer(Modifier.height(6.dp))
             val detail = when {
@@ -163,9 +163,9 @@ fun WakeScreen() {
                 settings.anyAutomation -> stringResource(R.string.detail_watching)
                 else -> stringResource(R.string.detail_off)
             }
-            Text(detail, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.OnAccent)
+            Text(detail, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Text)
             status.triggerApp?.let { pkg ->
-                Text(appLabel(context.packageManager, pkg), style = CtrlType.Data, color = CtrlColors.OnAccent)
+                Text(appLabel(context.packageManager, pkg), style = CtrlType.Data, color = CtrlColors.Text)
             }
         }
         Spacer(Modifier.height(16.dp))
