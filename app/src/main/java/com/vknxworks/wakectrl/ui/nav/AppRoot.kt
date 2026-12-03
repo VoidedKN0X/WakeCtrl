@@ -1,4 +1,5 @@
 package com.vknxworks.wakectrl.ui.nav
+import com.vknxworks.wakectrl.ui.theme.islandSource
 
 import com.vknxworks.wakectrl.ui.theme.pulseBackground
 import com.vknxworks.wakectrl.ui.theme.PulseStatusBar
@@ -186,7 +187,7 @@ private fun PhoneLayout(navController: NavHostController, showTabs: Boolean, sel
 
 @Composable
 private fun AppNavHost(navController: NavHostController) {
-    NavHost(navController, startDestination = WakeRoute) {
+    NavHost(navController, startDestination = WakeRoute, modifier = Modifier.islandSource()) {
         composable<WakeRoute> { WakeScreen() }
         composable<AutomationsRoute> { AutomationsScreen() }
         composable<AppPickerRoute> { AppPickerScreen() }
