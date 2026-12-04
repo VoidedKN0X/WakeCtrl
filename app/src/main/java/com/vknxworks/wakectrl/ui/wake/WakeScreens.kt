@@ -1,4 +1,6 @@
 package com.vknxworks.wakectrl.ui.wake
+import com.vknxworks.wakectrl.ui.theme.EggKind
+import com.vknxworks.wakectrl.ui.theme.rememberEgg
 
 import com.vknxworks.wakectrl.ui.theme.PulseRingHero
 import android.Manifest
@@ -136,7 +138,15 @@ fun WakeScreen() {
     }
     val notifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
+    // Easter egg: switch it on and off five times within five seconds and the phone protests.
+    val upEgg = rememberEgg()
+    val imUp = stringResource(R.string.egg_im_up)
+    val taps = remember { mutableListOf<Long>() }
+
     fun toggle() {
+        val now = android.os.SystemClock.elapsedRealtime()
+        taps.add(now); taps.removeAll { now - it > 5000 }
+        if (taps.size >= 5) { taps.clear(); upEgg.fire(imUp, EggKind.Note) }
         if (!context.hasPermission(Manifest.permission.POST_NOTIFICATIONS)) notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
         WakeService.send(context, if (status.manual) WakeService.ACTION_OFF else WakeService.ACTION_ON, context.getString(R.string.log_source_app))
     }
