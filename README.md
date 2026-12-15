@@ -10,6 +10,10 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/VoidedKN0X/WakeCtrl"><img src=".github/assets/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
 
+## Screenshots
+
+<img src=".github/assets/screenshots/1-wake.png" alt="Keep the screen on" width="200"> <img src=".github/assets/screenshots/2-automations.png" alt="Automations" width="200">
+
 ## Features
 
 - **Works fully offline.** WakeCtrl doesn't have the internet permission and never goes online. No ads, no account, no in-app purchases
