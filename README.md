@@ -53,15 +53,6 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 **Automatic updates:** on your phone, tap the Obtainium button above. Install [Obtainium](https://github.com/ImranR98/Obtainium) first; the button adds WakeCtrl and installs every new release for you. If the button doesn't open the app, add `https://github.com/VoidedKN0X/WakeCtrl` in Obtainium by hand.
 
-## Getting started
-
-- **Wake:** tap **Keep screen on**. Pick a time under **Timer** first if you want it to stop by itself.
-- **Automations:** switch on AppWake, ChargeWake, BTWake, ScheduleWake, MediaWake, DockWake or HeadsetWake, then choose the apps, devices or hours. AppWake asks you to allow Usage access in Android's settings.
-- **Reliability:** on phones that close apps in the background (OPPO, OnePlus, Samsung, Xiaomi…), allow **Unrestricted battery use**. WakeCtrl shows a card when it's missing; Settings shows it too. Without it, Android can refuse to start WakeCtrl in the background (a request from another app, the Schedule, or resuming after a restart); WakeCtrl then writes that to the activity log and shows a notification, instead of the request vanishing without a trace. If Android stops WakeCtrl while you're keeping the screen on yourself, WakeCtrl carries on with the time that was left when Android starts it again.
-- **Quick Settings tile:** edit your Quick Settings and drag in the WakeCtrl tile, or long-press WakeCtrl's icon for the shortcut. Switch on **Tap to cycle timers** on the Wake tab to step through timer lengths with the tile.
-- **Other apps:** switch on **Allow other apps** in Settings, then send a broadcast to package `com.vknxworks.wakectrl` with action `com.vknxworks.wakectrl.action.ON`, `.OFF` or `.TOGGLE`. Add a whole-number extra `minutes` (0 to 1440, 0 for no limit) to ON or TOGGLE to keep the screen on for that long instead of the timer; a value outside that range is ignored (and noted in the activity log).
-- **Settings** (profile picture): brightness, dimming, pocket guard, low battery, hot battery, reminder, resume after restart, other apps, export and import, activity log and privacy.
-
 ## Is it safe to install?
 
 - **Open source.** All of WakeCtrl's code is in this repo, under the GPL-3.0 licence. Anyone can read it.
@@ -100,6 +91,15 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 See [Privacy](#privacy) for what happens to your data.
 
+## Getting started
+
+- **Wake:** tap **Keep screen on**. Pick a time under **Timer** first if you want it to stop by itself.
+- **Automations:** switch on AppWake, ChargeWake, BTWake, ScheduleWake, MediaWake, DockWake or HeadsetWake, then choose the apps, devices or hours. AppWake asks you to allow Usage access in Android's settings.
+- **Reliability:** on phones that close apps in the background (OPPO, OnePlus, Samsung, Xiaomi…), allow **Unrestricted battery use**. WakeCtrl shows a card when it's missing; Settings shows it too. Without it, Android can refuse to start WakeCtrl in the background (a request from another app, the Schedule, or resuming after a restart); WakeCtrl then writes that to the activity log and shows a notification, instead of the request vanishing without a trace. If Android stops WakeCtrl while you're keeping the screen on yourself, WakeCtrl carries on with the time that was left when Android starts it again.
+- **Quick Settings tile:** edit your Quick Settings and drag in the WakeCtrl tile, or long-press WakeCtrl's icon for the shortcut. Switch on **Tap to cycle timers** on the Wake tab to step through timer lengths with the tile.
+- **Other apps:** switch on **Allow other apps** in Settings, then send a broadcast to package `com.vknxworks.wakectrl` with action `com.vknxworks.wakectrl.action.ON`, `.OFF` or `.TOGGLE`. Add a whole-number extra `minutes` (0 to 1440, 0 for no limit) to ON or TOGGLE to keep the screen on for that long instead of the timer; a value outside that range is ignored (and noted in the activity log).
+- **Settings** (profile picture): brightness, dimming, pocket guard, low battery, hot battery, reminder, resume after restart, other apps, export and import, activity log and privacy.
+
 ## App lock
 
 Turn it on under **Settings > Privacy and security > App lock** (tap your profile picture at the top right, then **Settings**). It's off until you turn it on.
@@ -126,6 +126,10 @@ Turn it on under **Settings > Privacy and security > App lock** (tap your profil
 - An exported settings file contains the package names of the apps you chose for AppWake and the addresses of the Bluetooth devices you chose for BTWake; it's saved only where you choose.
 - Android backups don't include WakeCtrl's data, and WakeCtrl is left out of Android's cloud backup and its phone-to-phone transfer.
 - The Support, Report a bug, Source code and Licence links on the You page open in your browser, only when you tap them.
+
+## Security
+
+Found a security problem? Please don't open a public issue: [report it privately](https://github.com/VoidedKN0X/WakeCtrl/security/advisories/new). [SECURITY.md](SECURITY.md) says what counts, which versions get fixes and how releases are built and protected.
 
 ## How WakeCtrl is made
 
