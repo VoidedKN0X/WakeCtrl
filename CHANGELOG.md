@@ -4,6 +4,25 @@ What changed in each WakeCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.0 (2026-12-22)
+
+Checked on a phone before release: saving and sharing the log, keeping the screen on while charging, tapping a tab again, landscape, the four languages, light, large text, and updating from 0.15.2 with the settings kept.
+
+### Added
+- **Export the activity log.** The log page has an Export button: save the log as a text file where you choose, or hand the text to another app through Android's share sheet. Handy when you want to show someone why the screen did or didn't stay on. The file starts with WakeCtrl's and Android's version and lists the lines oldest first. The log still never leaves the phone by itself.
+- **Tap the tab you're on to go back to the top** of Wake or Automations (the side rail in landscape does the same).
+
+### Fixed
+- **Largest text sizes:** the names of settings are no longer cut after two lines.
+- **The timer's countdown kept ticking with the app in the background.** While a timer ran, the Wake page woke up every second even when WakeCtrl wasn't on screen. It now counts only while you're looking at it, once a second, on the second.
+- **Turning the phone** no longer starts the page you were on again (pickers and Settings keep their place).
+- **The selected tab's name** in the bottom bar could stay hidden after it hadn't fit once; it now shows whenever there is room.
+- **Side rail (landscape, tablets):** tab names keep a margin and end in an ellipsis instead of touching the edge.
+- Text fields ask the keyboard not to learn from what you type.
+
+### Behind the scenes
+- Releases are now signed with APK Signature Scheme v3 as well as v2 (same key: installs as an update). Every release build is checked for unexpected permissions, libraries with known vulnerabilities and logging, and the unit tests run before a release is built.
+
 ## v0.15.2 (2026-12-15)
 
 Checked on a phone with a debug build before this release was published: Back, the bottom bar, landscape, large text and Dutch. The fix for opening the app from a notification after Android closed it is covered by unit tests only, and the settings switch change is checked in code only.

@@ -208,6 +208,14 @@
     <string name="activity_log_sub">What WakeCtrl did and why, kept on this phone</string>
     <string name="log_empty">Nothing yet</string>
     <string name="log_empty_body">Each time WakeCtrl keeps the screen on or lets go, it\'s noted here.</string>
+    <string name="log_export">Export</string>
+    <string name="log_export_note">The log leaves this phone only where you send it. It names the apps and devices that kept the screen on.</string>
+    <string name="log_export_save">Save as a file</string>
+    <string name="log_export_save_sub">A text file where you choose</string>
+    <string name="log_export_share">Share</string>
+    <string name="log_export_share_sub">Send the text to another app</string>
+    <string name="log_saved">Log saved</string>
+    <string name="log_save_failed">Couldn\'t write the file. Nothing was saved.</string>
     <string name="log_unreadable">The saved activity log is encrypted and can\'t be opened on this phone right now. It is kept as it is and nothing is added to it. New lines are shown here but aren\'t saved until this is solved.</string>
     <string name="log_try_again">Try again</string>
     <string name="log_start_new">Start a new log</string>

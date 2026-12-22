@@ -1,5 +1,31 @@
 package com.vknxworks.wakectrl.ui.settings
 
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.outlined.IosShare
+import androidx.compose.material.icons.outlined.SaveAlt
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import com.vknxworks.wakectrl.BuildConfig
+import com.vknxworks.wakectrl.ui.components.CtrlBottomSheet
+import com.vknxworks.wakectrl.ui.components.GroupRow
+import com.vknxworks.wakectrl.wake.LogExport
+import java.io.IOException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,9 +62,32 @@ fun LogScreen() {
     val entries by ActivityLog.entries.collectAsStateWithLifecycle()
     val ready by ActivityLog.ready.collectAsStateWithLifecycle()
     val unreadable by ActivityLog.unreadable.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var exporting by rememberSaveable { mutableStateOf(false) }
+    // The log leaves the phone only when you ask: as a text file where you choose, or through Android's share sheet.
+    val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri: Uri? ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        val text = LogExport.text(ActivityLog.entries.value, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE)
+        scope.launch {
+            val ok = try {
+                withContext(Dispatchers.IO) {
+                    context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: throw IOException()
+                }
+                true
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                false
+            }
+            Toast.makeText(context, if (ok) R.string.log_saved else R.string.log_save_failed, Toast.LENGTH_LONG).show()
+        }
+    }
     Column(Modifier.fillMaxSize()) {
         ScreenTopBar(stringResource(R.string.activity_log)) {
             if (entries.isNotEmpty()) {
+                CtrlSquareButton(Icons.Outlined.IosShare, stringResource(R.string.log_export), onClick = { exporting = true })
+                Spacer(Modifier.width(8.dp))
                 CtrlSquareButton(Icons.Outlined.DeleteSweep, stringResource(R.string.clear), onClick = { ActivityLog.clear() })
             }
         }
@@ -68,6 +117,41 @@ fun LogScreen() {
                     Text(line, style = CtrlType.Data, color = CtrlColors.Text, modifier = Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 6.dp))
                 }
             }
+        }
+    }
+    if (exporting) {
+        ExportSheet(
+            onDismiss = { exporting = false },
+            onSave = {
+                exporting = false
+                // Coming back from the file picker isn't a reason for the app lock to ask again.
+                com.vknxworks.wakectrl.ui.lock.AppLock.expectReturn()
+                runCatching { save.launch(LogExport.fileName(java.time.LocalDate.now())) }
+            },
+            onShare = {
+                exporting = false
+                val text = LogExport.text(ActivityLog.entries.value, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE)
+                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+                runCatching { context.startActivity(Intent.createChooser(send, null)) }
+            },
+        )
+    }
+}
+
+/** "Export": save the log as a text file or hand it to another app. */
+@Composable
+private fun ExportSheet(onDismiss: () -> Unit, onSave: () -> Unit, onShare: () -> Unit) {
+    CtrlBottomSheet(onDismissRequest = onDismiss) {
+        Text(stringResource(R.string.log_export), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+        Text(
+            stringResource(R.string.log_export_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = CtrlColors.Muted,
+            modifier = Modifier.padding(horizontal = 24.dp),
+        )
+        Column(Modifier.navigationBarsPadding().padding(vertical = 8.dp)) {
+            GroupRow(stringResource(R.string.log_export_save), stringResource(R.string.log_export_save_sub), icon = Icons.Outlined.SaveAlt, onClick = onSave)
+            GroupRow(stringResource(R.string.log_export_share), stringResource(R.string.log_export_share_sub), icon = Icons.Outlined.Share, onClick = onShare)
         }
     }
 }

@@ -202,6 +202,14 @@
     <string name="activity_log_sub">Wat WakeCtrl deed en waarom, bewaard op deze telefoon</string>
     <string name="log_empty">Nog niets</string>
     <string name="log_empty_body">Telkens WakeCtrl het scherm aanhoudt of loslaat, wordt dat hier genoteerd.</string>
+    <string name="log_export">Exporteren</string>
+    <string name="log_export_note">Het logboek verlaat deze telefoon alleen naar waar je het stuurt. Het noemt de apps en apparaten die het scherm aan hielden.</string>
+    <string name="log_export_save">Opslaan als bestand</string>
+    <string name="log_export_save_sub">Een tekstbestand waar jij kiest</string>
+    <string name="log_export_share">Delen</string>
+    <string name="log_export_share_sub">De tekst naar een andere app sturen</string>
+    <string name="log_saved">Logboek opgeslagen</string>
+    <string name="log_save_failed">Het bestand kon niet worden geschreven. Er is niets opgeslagen.</string>
     <string name="log_unreadable">Het bewaarde activiteitenlogboek is versleuteld en kan nu niet geopend worden op deze telefoon. Het blijft zoals het is en er wordt niets aan toegevoegd. Nieuwe regels worden hier getoond maar pas bewaard als dit opgelost is.</string>
     <string name="log_try_again">Opnieuw proberen</string>
     <string name="log_start_new">Een nieuw logboek beginnen</string>

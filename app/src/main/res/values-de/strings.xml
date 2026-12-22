@@ -196,6 +196,14 @@
     <string name="activity_log_sub">Was WakeCtrl getan hat und warum, auf diesem Smartphone gespeichert</string>
     <string name="log_empty">Noch nichts</string>
     <string name="log_empty_body">Jedes Mal, wenn WakeCtrl den Bildschirm anlässt oder loslässt, wird es hier vermerkt.</string>
+    <string name="log_export">Exportieren</string>
+    <string name="log_export_note">Das Protokoll verlässt dieses Telefon nur dorthin, wohin du es schickst. Es nennt die Apps und Geräte, die den Bildschirm anhielten.</string>
+    <string name="log_export_save">Als Datei speichern</string>
+    <string name="log_export_save_sub">Eine Textdatei an einem Ort deiner Wahl</string>
+    <string name="log_export_share">Teilen</string>
+    <string name="log_export_share_sub">Den Text an eine andere App senden</string>
+    <string name="log_saved">Protokoll gespeichert</string>
+    <string name="log_save_failed">Die Datei konnte nicht geschrieben werden. Nichts wurde gespeichert.</string>
     <string name="log_unreadable">Das gespeicherte Aktivitätsprotokoll ist verschlüsselt und kann auf diesem Smartphone gerade nicht geöffnet werden. Es bleibt unverändert, und nichts wird hinzugefügt. Neue Zeilen erscheinen hier, werden aber erst gespeichert, wenn das gelöst ist.</string>
     <string name="log_try_again">Erneut versuchen</string>
     <string name="log_start_new">Neues Protokoll beginnen</string>

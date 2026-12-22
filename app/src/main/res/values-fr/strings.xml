@@ -196,6 +196,14 @@
     <string name="activity_log_sub">Ce que WakeCtrl a fait et pourquoi, conservé sur ce téléphone</string>
     <string name="log_empty">Rien pour l\'instant</string>
     <string name="log_empty_body">Chaque fois que WakeCtrl garde l\'écran allumé ou le relâche, c\'est noté ici.</string>
+    <string name="log_export">Exporter</string>
+    <string name="log_export_note">Le journal ne quitte ce téléphone que là où vous l\'envoyez. Il nomme les applis et appareils qui ont gardé l\'écran allumé.</string>
+    <string name="log_export_save">Enregistrer dans un fichier</string>
+    <string name="log_export_save_sub">Un fichier texte à l\'endroit de votre choix</string>
+    <string name="log_export_share">Partager</string>
+    <string name="log_export_share_sub">Envoyer le texte à une autre appli</string>
+    <string name="log_saved">Journal enregistré</string>
+    <string name="log_save_failed">Impossible d\'écrire le fichier. Rien n\'a été enregistré.</string>
     <string name="log_unreadable">Le journal d\'activité enregistré est chiffré et ne peut pas être ouvert sur ce téléphone pour l\'instant. Il est conservé tel quel et rien n\'y est ajouté. Les nouvelles lignes s\'affichent ici mais ne sont pas enregistrées tant que ce n\'est pas résolu.</string>
     <string name="log_try_again">Réessayer</string>
     <string name="log_start_new">Commencer un nouveau journal</string>

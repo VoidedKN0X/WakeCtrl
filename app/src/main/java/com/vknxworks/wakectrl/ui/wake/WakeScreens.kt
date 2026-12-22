@@ -1,4 +1,9 @@
 package com.vknxworks.wakectrl.ui.wake
+import androidx.lifecycle.repeatOnLifecycle
+import com.vknxworks.wakectrl.wake.CountdownTick
+import com.vknxworks.wakectrl.ui.nav.AutomationsRoute
+import com.vknxworks.wakectrl.ui.nav.WakeRoute
+import com.vknxworks.wakectrl.ui.nav.ScrollToTopOnReselect
 import com.vknxworks.wakectrl.ui.theme.EggKind
 import com.vknxworks.wakectrl.ui.theme.rememberEgg
 
@@ -130,10 +135,19 @@ fun WakeScreen() {
     val status by WakeState.status.collectAsStateWithLifecycle()
     val tick = rememberResumeTick()
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(status.manualUntil) {
-        while (status.manualUntil > 0) {
-            now = System.currentTimeMillis()
-            delay(1_000)
+    // The countdown: one tick a second, on the second, and only while the page is on screen (not with the app in
+    // the background or the screen off).
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(status.manualUntil, lifecycle) {
+        val until = status.manualUntil
+        if (until <= 0) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                now = System.currentTimeMillis()
+                val left = until - now
+                if (left <= 0) break
+                delay(CountdownTick.untilNextSecond(left))
+            }
         }
     }
     val notifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -151,7 +165,9 @@ fun WakeScreen() {
         WakeService.send(context, if (status.manual) WakeService.ACTION_OFF else WakeService.ACTION_ON, context.getString(R.string.log_source_app))
     }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState())) {
+    val page = rememberScrollState()
+    ScrollToTopOnReselect(WakeRoute, page)
+    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(page)) {
         TabTitle(stringResource(R.string.tab_wake))
         // Pulse: on or off (or the time left on a timer) inside one glowing ring, lit while the screen is held.
         val timed = status.manual && status.manualUntil > 0
@@ -240,7 +256,9 @@ fun AutomationsScreen() {
         if (granted) nav.navigate(DevicePickerRoute)
     }
 
-    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState())) {
+    val page = rememberScrollState()
+    ScrollToTopOnReselect(AutomationsRoute, page)
+    Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(page)) {
         TabTitle(stringResource(R.string.tab_automations))
         val usageOk = remember(tick) { WakeService.hasUsageAccess(context) }
 

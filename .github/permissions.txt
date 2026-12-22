@@ -1,0 +1,14 @@
+# The permissions WakeCtrl's release APK asks for (checked in CI by .github/scripts/check-permissions.sh).
+# A change here needs a line in the README's permissions section too.
+android.permission.BLUETOOTH_CONNECT  # connecting to your Bluetooth devices
+android.permission.FOREGROUND_SERVICE  # work that keeps running with a visible notification
+android.permission.FOREGROUND_SERVICE_SPECIAL_USE  # the kind of foreground service the app runs (special use)
+android.permission.HIDE_OVERLAY_WINDOWS  # no floating windows of other apps over the lock and PIN screens
+android.permission.PACKAGE_USAGE_STATS  # the usage figures the app shows, after you allow it in Settings
+android.permission.POST_NOTIFICATIONS  # showing the app's notifications
+android.permission.RECEIVE_BOOT_COMPLETED  # setting alarms, reminders and checks again after a restart
+android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS  # asking to run in the background for notifications
+android.permission.SCHEDULE_EXACT_ALARM  # alarms and reminders at the exact time
+android.permission.USE_BIOMETRIC  # fingerprint unlock of the app lock
+android.permission.WAKE_LOCK  # finishing background work before the phone sleeps
+android.permission.WRITE_SETTINGS  # changing the screen timeout or brightness when you ask it to
