@@ -12,7 +12,12 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 ## Screenshots
 
-<img src=".github/assets/screenshots/1-wake.png" alt="Keep the screen on" width="200"> <img src=".github/assets/screenshots/2-automations.png" alt="Automations" width="200">
+<p>
+<img src=".github/assets/screenshots/1-wake.png" width="200" alt="Wake">
+<img src=".github/assets/screenshots/2-automations.png" width="200" alt="Automations">
+<img src=".github/assets/screenshots/3-more-automations.png" width="200" alt="More automations">
+<img src=".github/assets/screenshots/4-time-window.png" width="200" alt="Time window">
+</p>
 
 ## Features
 
