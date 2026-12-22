@@ -6,7 +6,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.16.0 (2026-12-22)
 
-Checked on a phone before release: saving and sharing the log, keeping the screen on while charging, tapping a tab again, landscape, the four languages, light, large text, and updating from 0.15.2 with the settings kept.
+Seen on a phone with a test build just before this version: saving and sharing the log, keeping the screen on while charging, tapping a tab again, landscape, the four languages, light, large text, and updating from 0.15.2 with the settings kept. The last change, longer setting names with the largest text sizes, was not seen on a phone before the release.
 
 ### Added
 - **Export the activity log.** The log page has an Export button: save the log as a text file where you choose, or hand the text to another app through Android's share sheet. Handy when you want to show someone why the screen did or didn't stay on. The file starts with WakeCtrl's and Android's version and lists the lines oldest first. The log still never leaves the phone by itself.
