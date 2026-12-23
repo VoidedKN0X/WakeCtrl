@@ -130,7 +130,10 @@ object ManualResumeRule {
     /** Whether a running keep-awake goes on: always after an update of WakeCtrl, after a restart of the phone only if set. */
     fun resumes(updated: Boolean, resumeAfterRestart: Boolean): Boolean = updated || resumeAfterRestart
 
-    /** Whole minutes left (rounded up, for the activity log); 0 for no limit. */
+    /**
+     * Whole minutes left, for the activity log: rounded down, so that it never says more than there is (a timer of 15
+     * minutes read "15 minutes" again after an update a minute later), and at least 1, because 0 means no limit.
+     */
     fun minutesLeft(until: Long, now: Long): Int =
-        if (until <= 0L) 0 else (((until - now).coerceAtLeast(0L) + 59_999L) / 60_000L).toInt()
+        if (until <= 0L) 0 else ((until - now) / 60_000L).coerceAtLeast(1L).toInt()
 }

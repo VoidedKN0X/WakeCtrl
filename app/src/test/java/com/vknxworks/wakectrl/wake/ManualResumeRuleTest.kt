@@ -37,11 +37,16 @@ class ManualResumeRuleTest {
     }
 
     @Test
-    fun minutesLeftRoundsUp() {
-        assertEquals(1, ManualResumeRule.minutesLeft(now + 1L, now))
-        assertEquals(1, ManualResumeRule.minutesLeft(now + 60_000L, now))
-        assertEquals(2, ManualResumeRule.minutesLeft(now + 60_001L, now))
+    fun minutesLeftNeverSaysMoreThanThereIs() {
+        // 15 minutes, updated after 51 seconds.
+        assertEquals(14, ManualResumeRule.minutesLeft(now + 15 * 60_000L - 51_000L, now))
+        assertEquals(1, ManualResumeRule.minutesLeft(now + 60_001L, now))
         assertEquals(30, ManualResumeRule.minutesLeft(now + 30 * 60_000L, now))
-        assertEquals(0, ManualResumeRule.minutesLeft(now - 1L, now))
+    }
+
+    @Test
+    fun theLastMinuteDoesNotReadAsNoLimit() {
+        assertEquals(1, ManualResumeRule.minutesLeft(now + 1L, now))
+        assertEquals(1, ManualResumeRule.minutesLeft(now + 59_999L, now))
     }
 }
