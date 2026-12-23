@@ -29,6 +29,14 @@ class ManualResumeRuleTest {
     }
 
     @Test
+    fun anUpdateCarriesOnARestartOnlyIfSet() {
+        assertTrue(ManualResumeRule.resumes(updated = true, resumeAfterRestart = false))
+        assertTrue(ManualResumeRule.resumes(updated = true, resumeAfterRestart = true))
+        assertTrue(ManualResumeRule.resumes(updated = false, resumeAfterRestart = true))
+        assertFalse(ManualResumeRule.resumes(updated = false, resumeAfterRestart = false))
+    }
+
+    @Test
     fun minutesLeftRoundsUp() {
         assertEquals(1, ManualResumeRule.minutesLeft(now + 1L, now))
         assertEquals(1, ManualResumeRule.minutesLeft(now + 60_000L, now))

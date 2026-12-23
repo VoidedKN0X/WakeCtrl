@@ -257,6 +257,7 @@
     <string name="log_source_shortcut">snelkoppeling</string>
     <string name="log_source_automation">een andere app</string>
     <string name="log_source_restart">na herstart</string>
+    <string name="log_source_update">na een update van WakeCtrl</string>
 
     <string name="tile_on">Aan</string>
     <string name="tile_off">Uit</string>

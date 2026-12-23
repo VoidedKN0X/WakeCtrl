@@ -12,6 +12,7 @@ import android.widget.Toast
 import com.vknxworks.wakectrl.R
 import com.vknxworks.wakectrl.container
 import com.vknxworks.wakectrl.wake.ActivityLog
+import com.vknxworks.wakectrl.wake.ManualResumeRule
 import com.vknxworks.wakectrl.wake.TimerRule
 import com.vknxworks.wakectrl.wake.minutesText
 import com.vknxworks.wakectrl.wake.WakeService
@@ -145,12 +146,14 @@ class AutomationReceiver : BroadcastReceiver() {
 }
 
 /**
- * After a restart: resume a manual keep-awake (if set) and start watching for automations. After a change of time
+ * After an update of WakeCtrl: carry on a manual keep-awake with the time it had left. After a restart of the
+ * phone: the same, if set. Both: start watching for automations. After a change of time
  * or time zone, or when exact alarms are allowed again: work the Schedule out again.
  */
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        val boot = intent.action == Intent.ACTION_BOOT_COMPLETED || intent.action == Intent.ACTION_MY_PACKAGE_REPLACED
+        val updated = intent.action == Intent.ACTION_MY_PACKAGE_REPLACED
+        val boot = intent.action == Intent.ACTION_BOOT_COMPLETED || updated
         val clock = intent.action in setOf(
             Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED,
             android.app.AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED,
@@ -162,9 +165,15 @@ class BootReceiver : BroadcastReceiver() {
             try {
                 val s = c.settings.settingsLoaded()
                 com.vknxworks.wakectrl.wake.ScheduleAlarm.forget()
-                val resume = boot && s.resumeAfterRestart && c.settings.wasManualOnNow()
+                val saved = boot && c.settings.wasManualOnNow()
+                val resume = saved && ManualResumeRule.resumes(updated, s.resumeAfterRestart)
+                // Off for good after a restart, unless it was turned on again since: a later update mustn't bring it back.
+                if (saved && !resume && !WakeState.status.value.running) c.settings.setManualOn(false)
                 when {
-                    resume -> WakeService.sendFromBackground(context, WakeService.ACTION_RESUME)
+                    resume -> WakeService.sendFromBackground(
+                        context, WakeService.ACTION_RESUME,
+                        context.getString(if (updated) R.string.log_source_update else R.string.log_source_restart),
+                    )
                     s.anyAutomation -> WakeService.sendFromBackground(context, WakeService.ACTION_REFRESH)
                 }
             } finally {

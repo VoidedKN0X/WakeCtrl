@@ -254,10 +254,10 @@ class WakeService : Service() {
                 } else {
                     setManual(!manualOn, s, source)
                 }
-                ACTION_RESUME -> setManual(true, s, getString(R.string.log_source_restart))
+                ACTION_RESUME -> if (!manualOn) resumeSaved(s, source ?: getString(R.string.log_source_restart), restarted = true)
                 // No intent: Android restarted the service after stopping it (START_STICKY). A manual keep-awake
                 // lived only in memory, so carry it on from what was saved, if its time hasn't run out.
-                null -> if (intent == null) resumeAfterServiceRestart(s)
+                null -> if (intent == null) resumeSaved(s, getString(R.string.log_source_service_restart), restarted = false)
             }
             // Look now, and work the wait until the next look out afresh (a timer may just have been set, or
             // AppWake switched on).
@@ -289,13 +289,19 @@ class WakeService : Service() {
         }
     }
 
-    /** After Android restarted the service: carries on a saved manual keep-awake, or forgets one that has run out. */
-    private suspend fun resumeAfterServiceRestart(s: AppSettings) {
+    /**
+     * After Android restarted the service, an update of WakeCtrl or a restart of the phone ([restarted]): carries on
+     * the saved manual keep-awake with the time it had left, or forgets one that has run out.
+     */
+    private suspend fun resumeSaved(s: AppSettings, source: String, restarted: Boolean) {
         val (on, until, minutes) = container.settings.savedManual()
         if (!on) return
         val now = System.currentTimeMillis()
         if (minutes != null && ManualResumeRule.stillRuns(on, until, now)) {
-            setManual(true, s, getString(R.string.log_source_service_restart), minutes, resumeUntil = until)
+            setManual(true, s, source, minutes, resumeUntil = until)
+        } else if (minutes == null && restarted) {
+            // Saved by an old version, without its length: start it with the timer setting, as that version did.
+            setManual(true, s, source)
         } else {
             // Run out while WakeCtrl was stopped (or saved by an older version without its length): forget it, so
             // a later restart of the phone doesn't bring it back either.

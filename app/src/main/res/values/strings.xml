@@ -265,6 +265,7 @@
     <string name="log_source_shortcut">shortcut</string>
     <string name="log_source_automation">another app</string>
     <string name="log_source_restart">after restart</string>
+    <string name="log_source_update">after an update of WakeCtrl</string>
 
     <!-- Tile, shortcut -->
     <string name="tile_on">On</string>

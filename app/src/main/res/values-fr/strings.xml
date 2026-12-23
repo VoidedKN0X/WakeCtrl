@@ -249,6 +249,7 @@
     <string name="log_source_shortcut">raccourci</string>
     <string name="log_source_automation">une autre appli</string>
     <string name="log_source_restart">après redémarrage</string>
+    <string name="log_source_update">après une mise à jour de WakeCtrl</string>
     <string name="tile_on">Activé</string>
     <string name="tile_off">Désactivé</string>
     <string name="start_blocked">Android n\'a pas laissé WakeCtrl démarrer d\'ici. Ouvrez WakeCtrl une fois, puis réessayez.</string>

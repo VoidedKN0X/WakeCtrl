@@ -4,6 +4,13 @@ What changed in each WakeCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.1 (2026-12-23)
+
+Checked before this release was published, with test builds on a Samsung Galaxy S9: updating from 0.16.0 with "Keep screen on" set to no limit and with a timer running, and with the app lock on. Not tried: restarting the phone. After a restart WakeCtrl only goes on by itself if "Resume after a restart" is on (it's off by default), as before.
+
+### Fixed
+- **"Keep screen on" goes on after an update of WakeCtrl.** Installing a new version turned it off without a word. Now it picks up where it was: without a limit it stays on, a timer goes on with the time that was left, and what was off stays off. This works from this version on, so also when you update to it from 0.16.0. The app lock still asks for your PIN when you open WakeCtrl.
+
 ## v0.16.0 (2026-12-22)
 
 Seen on a phone with a test build just before this version: saving and sharing the log, keeping the screen on while charging, tapping a tab again, landscape, the four languages, light, large text, and updating from 0.15.2 with the settings kept. The last change, longer setting names with the largest text sizes, was not seen on a phone before the release.
