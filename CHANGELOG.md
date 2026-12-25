@@ -4,6 +4,21 @@ What changed in each WakeCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.2 (2026-12-25)
+
+Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones and stand-ins for a busy and a lost key, for the fingerprint and for the phone's screen lock, without internet and without a crash: updating from 0.16.1 with the app lock on, where the activity log stayed; turning the lock off and on again; a busy key, where nothing on the phone changed; a lost key, where a new log went on, and the old lines came back in it when the key worked again; the way back in with a fingerprint and with the screen lock when the PIN's key was lost; damaged settings, which 0.16.1 silently replaced by the standard ones and this version says and keeps, with "Try again" and "Start over"; a damaged lock file, where the PIN still worked; "Forgot PIN?" to the end; and the notification about a schedule, when Android had dropped its alarm and told WakeCtrl that the phone had started. The phone itself wasn't restarted. **Only in automatic tests:** a full storage, a lock that can't be turned off or reset because nothing can be saved, and both lock files damaged. **Not tried:** a phone that really lost its keys, a real fingerprint, and automations coming on by themselves.
+
+### Fixed
+- **Your PIN works again after a phone update that broke its key.** Some phones lose the key behind the PIN when the system is updated, and then refuse the right PIN. WakeCtrl now says so, and lets you in with your fingerprint or by resetting the lock with your phone's screen lock. What the app keeps stays.
+- **The activity log after a phone update.** Some phones lose the key that encrypts it when the system is updated. The key is now kept in a way that doesn't depend on the phone's separate security chip; a key that still works moves over by itself.
+- **A log that can't be opened is kept, and a new one goes on by itself.** The old lines come back if the key ever works again; if it is really lost they can't be recovered. Clear deletes both.
+- **When the phone's secure storage is only busy for a moment,** new lines wait in memory and are added later.
+- **The log is never saved unencrypted any more.** Earlier versions did that when there was no key.
+- **A save that can't be put in its place no longer removes the copy that was there.**
+- **A damaged settings file no longer silently turns your settings back to the standard ones.** WakeCtrl now says that it can't read them, with "Try again" and "Start over", and changes nothing meanwhile. Until then the automations rest, a hot or nearly empty battery stops "keep awake", and what hides something is on. After a restart of the phone WakeCtrl tells you in a notification that a schedule or other automations wait until you open it.
+- "Forgot PIN?" only turns the app lock off once everything it deletes is gone from the phone. When something can't be deleted, the lock stays on and WakeCtrl says so.
+- Turning the app lock off only counts once that is saved. When it can't be, the lock stays on, your PIN keeps working and WakeCtrl says so.
+
 ## v0.16.1 (2026-12-23)
 
 Checked before this release was published, with test builds on a Samsung Galaxy S9: updating from 0.16.0 with "Keep screen on" set to no limit and with a timer running, and with the app lock on. Not tried: restarting the phone. After a restart WakeCtrl only goes on by itself if "Resume after a restart" is on (it's off by default), as before.

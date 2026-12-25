@@ -5,8 +5,6 @@ import androidx.annotation.StringRes
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -19,14 +17,14 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import java.io.File
 import java.io.IOException
 
-val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "wakectrl")
+private val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "wakectrl")
 
 /** How long WakeCtrl can be in the background before the app lock asks again (-1: only after a restart). */
 enum class LockTimeout(@StringRes val label: Int, val millis: Long) {
@@ -123,6 +121,8 @@ data class AppSettings(
     val hideScreenshots: Boolean = false,
     /** "Hide in recent apps": the Recents view shows a blank card. Screenshots still work. */
     val hideRecents: Boolean = false,
+    /** The user's own settings; false for the cautious ones that count while those can't be read. Never saved. */
+    val own: Boolean = true,
 ) {
     /** The manual timer's length in minutes, 0 for no limit. */
     val timerMinutes: Int
@@ -176,13 +176,26 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         val manualMinutes = intPreferencesKey("manual_minutes")
     }
 
-    private val prefs: Flow<Preferences> = context.appDataStore.data.catch { e ->
-        if (e is IOException) emit(emptyPreferences()) else throw e
+    /**
+     * The settings file. While it can't be read, nothing keeps the screen on by itself, other apps can't switch it, a hot or
+     * nearly empty battery stops it, and what hides something is on. A manual "keep awake" still works.
+     */
+    val safe = SafePrefs(context.appDataStore, File(context.filesDir, "datastore/wakectrl.preferences_pb")) {
+        it[K.heatStop] = HeatStop.C45.name
+        it[K.lowBattery] = LowBattery.P10.name
+        it[K.allowAutomation] = false
+        it[K.lockTimeout] = LockTimeout.IMMEDIATELY.name
+        it[K.hideScreenshots] = true
+        it[K.hideRecents] = true
     }
 
+    private val prefs: Flow<Preferences> = safe.dataOrCautious
+
+    private fun Preferences.known() = if (this === safe.cautious) toSettings().copy(own = false) else toSettings()
+
     val settings: StateFlow<AppSettings> = prefs
-        .map { it.toSettings() }
-        .stateIn(scope, SharingStarted.Eagerly, AppSettings())
+        .map { it.known() }
+        .stateIn(scope, SharingStarted.Eagerly, safe.cautious.known())
 
     /**
      * True once [settings] holds the saved settings instead of the placeholder defaults. Until then the window stays
@@ -193,7 +206,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         .stateIn(scope, SharingStarted.Eagerly, false)
 
     /** The stored settings, read from storage (for receivers that run before [settings] has loaded). */
-    suspend fun settingsLoaded(): AppSettings = prefs.first().toSettings()
+    suspend fun settingsLoaded(): AppSettings = prefs.first().known()
 
     /** "Allow other apps", as stored (no default value emitted before the settings have loaded). */
     val allowAutomation: Flow<Boolean> = prefs.map { it[K.allowAutomation] ?: false }.distinctUntilChanged()
@@ -232,10 +245,10 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         hideRecents = this[K.hideRecents] ?: false,
     )
 
-    /** Saves a change. If the phone's storage fails, the change is dropped instead of closing the app. */
-    suspend fun update(transform: (AppSettings) -> AppSettings) {
-        try {
-            context.appDataStore.edit { p ->
+    /** Saves a change. False, with nothing changed, when that isn't possible (settings that can't be read, a full storage). */
+    suspend fun update(transform: (AppSettings) -> AppSettings): Boolean {
+        return try {
+            safe.edit { p ->
                 val s = transform(p.toSettings())
                 p[K.timer] = s.timer.name
                 p[K.customTimer] = s.customTimerMinutes.coerceIn(1, TimerRule.MAX_MINUTES)
@@ -269,8 +282,9 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
                 p[K.hideScreenshots] = s.hideScreenshots
                 p[K.hideRecents] = s.hideRecents
             }
+            true
         } catch (e: IOException) {
-            // Nothing to do: the settings stay as they were.
+            false
         }
     }
 
@@ -280,7 +294,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
      */
     suspend fun setManualOn(on: Boolean, until: Long = 0L, minutes: Int = 0) {
         try {
-            context.appDataStore.edit {
+            safe.edit {
                 it[K.manualOn] = on
                 if (on) {
                     it[K.manualUntil] = until
@@ -303,11 +317,12 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         return Triple(p[K.manualOn] ?: false, p[K.manualUntil] ?: 0L, p[K.manualMinutes])
     }
 
-    suspend fun clear() {
-        try {
-            context.appDataStore.edit { it.clear() }
-        } catch (_: IOException) {
-        }
+    /** False when that couldn't be saved. */
+    suspend fun clear(): Boolean = try {
+        safe.wipe()
+        true
+    } catch (_: IOException) {
+        false
     }
 }
 

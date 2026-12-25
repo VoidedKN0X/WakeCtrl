@@ -7,6 +7,10 @@ import com.vknxworks.wakectrl.ui.lock.AppLock
 import com.vknxworks.wakectrl.wake.ActivityLog
 import com.vknxworks.wakectrl.wake.WakeService
 import com.vknxworks.wakectrl.wake.WakeState
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +34,11 @@ class AppContainer(val context: Context) {
     init {
         ActivityLog.init(context)
         AppLock.onLocked = { onLocked() }
+        // Settings that can be read again: the automations start watching as they say.
+        appScope.launch {
+            settings.loaded.first { it }
+            settings.settings.map { it.own }.distinctUntilChanged().drop(1).collect { own -> if (own) refreshWake() }
+        }
         // Other apps can only reach AutomationReceiver while "Allow other apps" is on: the component follows the
         // setting (also right after an update, which starts the process through BootReceiver).
         appScope.launch {
@@ -56,16 +65,34 @@ class AppContainer(val context: Context) {
     }
 
     /**
+     * The key behind the PIN can't be used any more and the fingerprint doesn't open the lock either. Unlike "Forgot
+     * PIN?" everything stays: nothing is encrypted with that key. The old lock stays until [pin] is saved, so cut off
+     * before that, this can be done again.
+     */
+    suspend fun replaceLostLock(pin: String): Unit = withContext(Dispatchers.Default) { vault.setUp(pin) }
+
+    /**
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so every
      * setting, automation and the activity log are deleted and the lock turned off.
      */
-    suspend fun forgetEverything() {
+    suspend fun forgetEverything(): Boolean {
         WakeService.send(context, WakeService.ACTION_OFF)
-        settings.clear()
-        ActivityLog.wipe()
-        vault.disable()
+        // Something stayed: the lock stays too.
+        if (!settings.clear()) return false
+        try {
+            ActivityLog.clearNow()
+        } catch (_: java.io.IOException) {
+            return false
+        }
+        // The lock last; when that can't be saved it stays on.
+        try {
+            vault.disable()
+        } catch (_: java.io.IOException) {
+            return false
+        }
         AppLock.markUnlocked()
         context.stopService(android.content.Intent(context, WakeService::class.java))
+        return true
     }
 
     fun onLocked() {

@@ -164,6 +164,8 @@ class BootReceiver : BroadcastReceiver() {
         c.appScope.launch {
             try {
                 val s = c.settings.settingsLoaded()
+                // Nothing starts by itself then, and nobody would know.
+                if (boot && !s.own) WakeService.settingsUnreadable(context)
                 com.vknxworks.wakectrl.wake.ScheduleAlarm.forget()
                 val saved = boot && c.settings.wasManualOnNow()
                 val resume = saved && ManualResumeRule.resumes(updated, s.resumeAfterRestart)

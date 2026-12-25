@@ -62,6 +62,7 @@ fun LogScreen() {
     val entries by ActivityLog.entries.collectAsStateWithLifecycle()
     val ready by ActivityLog.ready.collectAsStateWithLifecycle()
     val unreadable by ActivityLog.unreadable.collectAsStateWithLifecycle()
+    val aside by ActivityLog.aside.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var exporting by rememberSaveable { mutableStateOf(false) }
@@ -88,27 +89,28 @@ fun LogScreen() {
             if (entries.isNotEmpty()) {
                 CtrlSquareButton(Icons.Outlined.IosShare, stringResource(R.string.log_export), onClick = { exporting = true })
                 Spacer(Modifier.width(8.dp))
+            }
+            if (entries.isNotEmpty() || aside) {
                 CtrlSquareButton(Icons.Outlined.DeleteSweep, stringResource(R.string.clear), onClick = { ActivityLog.clear() })
             }
         }
-        if (unreadable) {
-            // The stored log is encrypted and can't be opened. It is kept as it is; nothing is written to it.
+        if (aside) {
+            // An earlier log is encrypted and can't be opened. It is kept as it is.
             WarningCard(
                 stringResource(R.string.log_unreadable),
                 Icons.Outlined.ReceiptLong,
                 Modifier.padding(horizontal = Gutter, vertical = 8.dp),
             )
-            Row(
+            if (unreadable) Row(
                 Modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 CtrlSecondaryButton(onClick = { ActivityLog.retry() }) { Text(stringResource(R.string.log_try_again)) }
-                CtrlSecondaryButton(onClick = { ActivityLog.startNew() }) { Text(stringResource(R.string.log_start_new)) }
             }
         }
         if (entries.isEmpty()) {
             // Not while the stored log is still being read, and not next to the "can't open" card.
-            if (ready && !unreadable) {
+            if (ready && !aside) {
                 MessageView(Icons.Outlined.ReceiptLong, stringResource(R.string.log_empty), stringResource(R.string.log_empty_body))
             }
         } else {

@@ -210,9 +210,8 @@
     <string name="log_export_share_sub">De tekst naar een andere app sturen</string>
     <string name="log_saved">Logboek opgeslagen</string>
     <string name="log_save_failed">Het bestand kon niet worden geschreven. Er is niets opgeslagen.</string>
-    <string name="log_unreadable">Het bewaarde activiteitenlogboek is versleuteld en kan nu niet geopend worden op deze telefoon. Het blijft zoals het is en er wordt niets aan toegevoegd. Nieuwe regels worden hier getoond maar pas bewaard als dit opgelost is.</string>
+    <string name="log_unreadable">Een eerder activiteitenlogboek is versleuteld en kan nu niet geopend worden op deze telefoon. Het blijft bewaard, wordt niet verwijderd en komt vanzelf terug als het weer open kan. Nieuwe regels komen in een nieuw logboek. Wissen verwijdert beide.</string>
     <string name="log_try_again">Opnieuw proberen</string>
-    <string name="log_start_new">Een nieuw logboek beginnen</string>
 
     <string name="ch_status">Status</string>
     <string name="ch_status_desc">Verschijnt terwijl WakeCtrl het scherm aanhoudt of op automatiseringen let</string>
@@ -278,4 +277,31 @@
     <string name="island_reduce_transparency_subtitle">Effen panelen in plaats van glas, niets wazig</string>
     <!-- Easter eggs -->
     <string name="egg_im_up">Ik ben wakker, ik ben wakker! ☕</string>
+    <string name="lock_key_lost">Je pincode is niet fout: deze telefoon kan de beveiligde sleutel erachter niet meer gebruiken. Dat kan gebeuren na een update van de telefoon. Er is niets verwijderd.</string>
+    <string name="lock_key_lost_fingerprint">Ontgrendel met je vingerafdruk en kies daarna opnieuw een pincode. Het mag dezelfde zijn.</string>
+    <string name="lock_key_lost_forgot">Een latere update van de telefoon kan de sleutel terugbrengen. Zonder de sleutel kom je er alleen in met \"Pincode vergeten?\"; daar staat eerst wat er gewist wordt.</string>
+    <string name="lock_key_lost_reset">Je kunt het slot opnieuw instellen en je gegevens houden.</string>
+    <string name="lock_key_still_lost">De sleutel is nog altijd niet bruikbaar.</string>
+    <string name="lock_lost_fingerprint_changed">Er is een vingerafdruk toegevoegd of verwijderd op deze telefoon, dus de vingerafdruk kan de vergrendeling ook niet openen.</string>
+    <string name="lock_lost_fingerprint_failed">Je vingerafdruk kon de vergrendeling niet openen. Er is niets veranderd. Probeer het opnieuw, of herstart eerst de telefoon.</string>
+    <string name="lock_no_answer">De beveiligde opslag van de telefoon antwoordde niet, dus je pincode kon niet worden gecontroleerd. Dit telt niet als een foute poging. Probeer het zo meteen opnieuw. Blijft dit gebeuren, start de telefoon dan opnieuw op.</string>
+    <string name="lock_renew_intro">De vingerafdruk heeft de vergrendeling geopend en er is niets verloren. Kies een pincode van minstens %1$d cijfers; dezelfde als voorheen mag.</string>
+    <string name="lock_renew_intro_reset">Kies een pincode van minstens %1$d cijfers; dezelfde als voorheen mag.</string>
+    <string name="lock_renew_title">Kies je pincode opnieuw</string>
+    <string name="lock_reset_keep">Slot opnieuw instellen, gegevens houden</string>
+    <string name="lock_reset_keep_body">Alles wat WakeCtrl bewaart, blijft. Alleen ontgrendelen met je vingerafdruk gaat uit (zet het weer aan in Instellingen). Je bevestigt met de schermvergrendeling van je telefoon en kiest daarna een nieuwe pincode.</string>
+    <string name="lock_reset_keep_confirm">Opnieuw instellen</string>
+    <string name="lock_try_again">Opnieuw proberen</string>
+    <string name="lock_try_pin">Toch de pincode invoeren</string>
+    <string name="lock_erase_failed">De app-vergrendeling staat nog aan: iets kon niet verwijderd worden. Probeer het opnieuw, of wis de opslag van WakeCtrl in de instellingen van Android.</string>
+    <string name="settings_unreadable">Je instellingen kunnen niet gelezen worden</string>
+    <string name="settings_unreadable_restart">Als je een schema of andere automatisering aan had staan, wacht die tot je WakeCtrl opent en de instellingen gelezen kunnen worden. Er is niets verwijderd.</string>
+    <string name="settings_unreadable_body">Het bestand met je instellingen is beschadigd of leeg. Er is niets gewijzigd. Zolang het niet gelezen kan worden, gelden de standaardinstellingen, met alles wat iets verbergt of beschermt ingeschakeld, en worden wijzigingen van instellingen niet bewaard.</string>
+    <string name="settings_unreadable_try_again">Opnieuw proberen</string>
+    <string name="settings_unreadable_start_over">Opnieuw beginnen</string>
+    <string name="settings_unreadable_still">De instellingen kunnen nog steeds niet gelezen worden.</string>
+    <string name="settings_unreadable_sure">Opnieuw beginnen met de standaardinstellingen?</string>
+    <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard.</string>
+    <string name="settings_unreadable_back">Terug</string>
+    <string name="settings_unreadable_failed">Dat is niet gelukt.</string>
 </resources>

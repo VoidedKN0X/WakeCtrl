@@ -405,7 +405,8 @@ class WakeService : Service() {
                 else getString(if (scheduled) R.string.log_schedule_start_open else R.string.log_schedule_end),
             )
         }
-        ScheduleAlarm.update(this, s, zNow)
+        // While the settings can't be read, an alarm that was set stays.
+        if (s.own) ScheduleAlarm.update(this, s, zNow)
         val fg = foregroundPkg.takeIf { interactive }
         // An app's time limit counts from when it came on screen (or the screen came on with it).
         if (fg != appTimerPkg) {
@@ -779,7 +780,7 @@ class WakeService : Service() {
         release()
         // With Schedule on, its alarm stays set so the next window starts WakeCtrl again.
         // Only once the settings are known: their placeholder defaults say Schedule is off.
-        if (settingsReady && !container.settings.settings.value.scheduleWake) ScheduleAlarm.cancel(this)
+        if (settingsReady && container.settings.settings.value.run { own && !scheduleWake }) ScheduleAlarm.cancel(this)
         runCatching { unregisterReceiver(batteryReceiver) }
         runCatching { unregisterReceiver(btReceiver) }
         runCatching { unregisterReceiver(dockReceiver) }
@@ -817,6 +818,7 @@ class WakeService : Service() {
         private const val ALERT_LONG = 3
         private const val ALERT_HEAT = 4
         private const val ALERT_START_BLOCKED = 5
+        private const val ALERT_SETTINGS = 6
         /** The proximity sensor has to stay covered this long before the pocket guard lets the screen sleep. */
         private const val POCKET_DELAY_MS = 5_000L
         private val HEADSET_TYPES = setOf(
@@ -863,6 +865,18 @@ class WakeService : Service() {
                 )
             }
             return false
+        }
+
+        /** After a restart or an update, with settings that can't be read: said, when WakeCtrl ever ran (there is a channel then). */
+        fun settingsUnreadable(context: Context) {
+            val nm = context.getSystemService(NotificationManager::class.java) ?: return
+            if (nm.getNotificationChannel(CHANNEL_ALERTS) == null) return
+            val open = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
+            val body = context.getString(R.string.settings_unreadable_restart)
+            val n = Notification.Builder(context, CHANNEL_ALERTS).setSmallIcon(R.drawable.ic_stat_wake)
+                .setContentTitle(context.getString(R.string.settings_unreadable)).setContentText(body)
+                .setStyle(Notification.BigTextStyle().bigText(body)).setContentIntent(open).setAutoCancel(true).setOnlyAlertOnce(true).build()
+            runCatching { nm.notify(ALERT_SETTINGS, n) }
         }
 
         fun createChannels(context: Context) {

@@ -50,7 +50,8 @@ fun BackupGroup() {
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             val ok = try {
-                val text = SettingsBackups.export(c.settings.settings.value, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
+                val settings = c.settings.settingsLoaded().takeIf { it.own } ?: throw IOException("the settings can't be read")
+                val text = SettingsBackups.export(settings, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: throw IOException()
                 }
@@ -121,9 +122,9 @@ fun BackupGroup() {
             pending = null
             scope.launch {
                 // Applied to the settings as they are at that moment, so a change made meanwhile isn't lost.
-                c.settings.update { SettingsBackups.apply(b, it) }
-                c.refreshWake()
-                Toast.makeText(context, R.string.backup_restored, Toast.LENGTH_LONG).show()
+                val done = c.settings.update { SettingsBackups.apply(b, it) }
+                if (done) c.refreshWake()
+                Toast.makeText(context, if (done) R.string.backup_restored else R.string.settings_unreadable_failed, Toast.LENGTH_LONG).show()
             }
         }
     }
