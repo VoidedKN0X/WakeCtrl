@@ -4,6 +4,15 @@ What changed in each WakeCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.3 (2026-12-26)
+
+CHECKED_LINE
+
+### Fixed
+- **Saving or sharing the activity log no longer passes off a part as the whole.** While the log can't be opened, WakeCtrl now says so and saves or shares nothing; the empty file that Android already made stays where you put it. When an earlier log was kept aside because it can't be opened, the message says that it is missing.
+- When Android ended WakeCtrl while you were choosing the place for that file, the file could end up without lines. WakeCtrl now reads the log first.
+- "Forgot PIN?" also deletes the key the activity log was encrypted with. It stayed on the phone, although it opened nothing any more.
+
 ## v0.16.2 (2026-12-25)
 
 Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones and stand-ins for a busy and a lost key, for the fingerprint and for the phone's screen lock, without internet and without a crash: updating from 0.16.1 with the app lock on, where the activity log stayed; turning the lock off and on again; a busy key, where nothing on the phone changed; a lost key, where a new log went on, and the old lines came back in it when the key worked again; the way back in with a fingerprint and with the screen lock when the PIN's key was lost; damaged settings, which 0.16.1 silently replaced by the standard ones and this version says and keeps, with "Try again" and "Start over"; a damaged lock file, where the PIN still worked; "Forgot PIN?" to the end; and the notification about a schedule, when Android had dropped its alarm and told WakeCtrl that the phone had started. The phone itself wasn't restarted. **Only in automatic tests:** a full storage, a lock that can't be turned off or reset because nothing can be saved, and both lock files damaged. **Not tried:** a phone that really lost its keys, a real fingerprint, and automations coming on by themselves.

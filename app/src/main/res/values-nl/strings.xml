@@ -210,6 +210,10 @@
     <string name="log_export_share_sub">De tekst naar een andere app sturen</string>
     <string name="log_saved">Logboek opgeslagen</string>
     <string name="log_save_failed">Het bestand kon niet worden geschreven. Er is niets opgeslagen.</string>
+    <string name="log_save_unreadable">Niet opgeslagen: het logboek kan nu niet geopend worden</string>
+    <string name="log_saved_part">Opgeslagen, maar zonder het eerdere logboek, dat niet opengaat</string>
+    <string name="log_share_unreadable">Niet gedeeld: het logboek kan nu niet geopend worden</string>
+    <string name="log_shared_part">Het eerdere logboek, dat niet opengaat, zit niet in deze tekst</string>
     <string name="log_unreadable">Een eerder activiteitenlogboek is versleuteld en kan nu niet geopend worden op deze telefoon. Het blijft bewaard, wordt niet verwijderd en komt vanzelf terug als het weer open kan. Nieuwe regels komen in een nieuw logboek. Wissen verwijdert beide.</string>
     <string name="log_try_again">Opnieuw proberen</string>
 

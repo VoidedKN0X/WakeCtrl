@@ -204,6 +204,10 @@
     <string name="log_export_share_sub">Den Text an eine andere App senden</string>
     <string name="log_saved">Protokoll gespeichert</string>
     <string name="log_save_failed">Die Datei konnte nicht geschrieben werden. Nichts wurde gespeichert.</string>
+    <string name="log_save_unreadable">Nicht gespeichert: Das Protokoll lässt sich gerade nicht öffnen</string>
+    <string name="log_saved_part">Gespeichert, aber ohne das frühere, nicht lesbare Protokoll</string>
+    <string name="log_share_unreadable">Nicht geteilt: Das Protokoll lässt sich gerade nicht öffnen</string>
+    <string name="log_shared_part">Das frühere, nicht lesbare Protokoll fehlt in diesem Text</string>
     <string name="log_unreadable">Ein früheres Aktivitätsprotokoll ist verschlüsselt und lässt sich auf diesem Telefon gerade nicht öffnen. Es bleibt erhalten, wird nicht gelöscht und kommt von selbst zurück, wenn es sich wieder öffnen lässt. Neue Zeilen kommen in ein neues Protokoll. Löschen entfernt beide.</string>
     <string name="log_try_again">Erneut versuchen</string>
     <string name="ch_status">Status</string>

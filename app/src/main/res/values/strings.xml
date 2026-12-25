@@ -216,6 +216,10 @@
     <string name="log_export_share_sub">Send the text to another app</string>
     <string name="log_saved">Log saved</string>
     <string name="log_save_failed">Couldn\'t write the file. Nothing was saved.</string>
+    <string name="log_save_unreadable">Not saved: the log can\'t be opened right now</string>
+    <string name="log_saved_part">Saved, but without the earlier log that can\'t be opened</string>
+    <string name="log_share_unreadable">Not shared: the log can\'t be opened right now</string>
+    <string name="log_shared_part">The earlier log that can\'t be opened isn\'t in this text</string>
     <string name="log_unreadable">An earlier activity log is encrypted and can\'t be opened on this phone now. It is kept, not deleted, and comes back by itself if it can be opened again. New lines go into a new log. Clear deletes both.</string>
     <string name="log_try_again">Try again</string>
 

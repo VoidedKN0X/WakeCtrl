@@ -5,6 +5,8 @@ import com.vknxworks.wakectrl.data.crypto.DataKeyStore
 import com.vknxworks.wakectrl.data.crypto.KeystoreWrapper
 import com.vknxworks.wakectrl.data.crypto.Kept
 import com.vknxworks.wakectrl.data.crypto.KeptFile
+import com.vknxworks.wakectrl.data.forgetSealed
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.Dispatchers
@@ -87,6 +89,7 @@ object ActivityLog {
     val aside: StateFlow<Boolean> = _aside.asStateFlow()
 
     private var kept: Kept<List<String>>? = null
+    private var keys: DataKeyStore? = null
     private val fmt = SimpleDateFormat("d MMM HH:mm:ss", Locale.getDefault())
 
     /** One line at a time, in order, never on the main thread. A failure here must never close the app. */
@@ -96,6 +99,7 @@ object ActivityLog {
     fun init(context: Context) {
         if (kept != null) return
         val keys = DataKeyStore(context.filesDir, KeystoreWrapper(KEY_ALIAS))
+        this.keys = keys
         val k = Kept(file(context.filesDir, keys), emptyList(), keys, scope, onChange = { lines.value = it }, goOn = true)
         kept = k
         scope.launch { k.ready.collect { _ready.value = it } }
@@ -117,9 +121,23 @@ object ActivityLog {
         scope.launch { runCatching { k.wipe() } }
     }
 
-    /** For "Forgot PIN?": gone from the phone when this returns. Throws an IOException when something stayed. */
-    suspend fun clearNow() {
-        synchronized(this) { kept }?.wipe()
+    /** For "Forgot PIN?": the log and the key it is encrypted with are gone when this returns. False when something stayed. */
+    suspend fun forget(): Boolean {
+        val (k, key) = synchronized(this) { kept to keys }
+        // Not started: nothing is known, so nothing counts as deleted.
+        if (k == null || key == null) return false
+        return forgetSealed(key, k::wipe)
+    }
+
+    /** What an export holds: [lines], and whether an earlier log that can't be opened is [missing] from them. */
+    class Export(val lines: List<String>, val missing: Boolean)
+
+    /** Waits until the log was read. Null when it can't be opened: an export would look like all of it. */
+    suspend fun forExport(): Export? = synchronized(this) { kept }?.let { exportOf(it, lines) }
+
+    internal suspend fun exportOf(kept: Kept<List<String>>, lines: StateFlow<List<String>>): Export? {
+        kept.ready.first { it }
+        return if (kept.unreadable.value) null else Export(lines.value, kept.aside.value)
     }
 
     /** "Try again" on the log screen. */

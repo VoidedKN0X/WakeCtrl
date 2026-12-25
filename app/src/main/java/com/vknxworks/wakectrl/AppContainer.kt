@@ -7,6 +7,7 @@ import com.vknxworks.wakectrl.ui.lock.AppLock
 import com.vknxworks.wakectrl.wake.ActivityLog
 import com.vknxworks.wakectrl.wake.WakeService
 import com.vknxworks.wakectrl.wake.WakeState
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
@@ -75,15 +76,14 @@ class AppContainer(val context: Context) {
      * "Forgot PIN?": the PIN can't be recovered, and skipping it would make the lock pointless, so every
      * setting, automation and the activity log are deleted and the lock turned off.
      */
-    suspend fun forgetEverything(): Boolean {
+    suspend fun forgetEverything(): Boolean = withContext(NonCancellable) { erase() }
+
+    private suspend fun erase(): Boolean {
         WakeService.send(context, WakeService.ACTION_OFF)
         // Something stayed: the lock stays too.
         if (!settings.clear()) return false
-        try {
-            ActivityLog.clearNow()
-        } catch (_: java.io.IOException) {
-            return false
-        }
+        // The log and its key: nothing else is encrypted with it.
+        if (!ActivityLog.forget()) return false
         // The lock last; when that can't be saved it stays on.
         try {
             vault.disable()

@@ -69,8 +69,14 @@ fun LogScreen() {
     // The log leaves the phone only when you ask: as a text file where you choose, or through Android's share sheet.
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
-        val text = LogExport.text(ActivityLog.entries.value, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE)
         scope.launch {
+            // Read now, not when the button was tapped: Android may have ended WakeCtrl behind its file page.
+            val log = ActivityLog.forExport()
+            if (log == null) {
+                Toast.makeText(context, R.string.log_save_unreadable, Toast.LENGTH_LONG).show()
+                return@launch
+            }
+            val text = LogExport.text(log.lines, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE)
             val ok = try {
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: throw IOException()
@@ -81,7 +87,7 @@ fun LogScreen() {
             } catch (_: Exception) {
                 false
             }
-            Toast.makeText(context, if (ok) R.string.log_saved else R.string.log_save_failed, Toast.LENGTH_LONG).show()
+            Toast.makeText(context, if (!ok) R.string.log_save_failed else if (log.missing) R.string.log_saved_part else R.string.log_saved, Toast.LENGTH_LONG).show()
         }
     }
     Column(Modifier.fillMaxSize()) {
@@ -132,9 +138,17 @@ fun LogScreen() {
             },
             onShare = {
                 exporting = false
-                val text = LogExport.text(ActivityLog.entries.value, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE)
-                val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
-                runCatching { context.startActivity(Intent.createChooser(send, null)) }
+                scope.launch {
+                    val log = ActivityLog.forExport()
+                    if (log == null) {
+                        Toast.makeText(context, R.string.log_share_unreadable, Toast.LENGTH_LONG).show()
+                        return@launch
+                    }
+                    if (log.missing) Toast.makeText(context, R.string.log_shared_part, Toast.LENGTH_LONG).show()
+                    val text = LogExport.text(log.lines, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE)
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+                    runCatching { context.startActivity(Intent.createChooser(send, null)) }
+                }
             },
         )
     }

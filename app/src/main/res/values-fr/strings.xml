@@ -204,6 +204,10 @@
     <string name="log_export_share_sub">Envoyer le texte à une autre appli</string>
     <string name="log_saved">Journal enregistré</string>
     <string name="log_save_failed">Impossible d\'écrire le fichier. Rien n\'a été enregistré.</string>
+    <string name="log_save_unreadable">Non enregistré : le journal ne s\'ouvre pas pour l\'instant</string>
+    <string name="log_saved_part">Enregistré, mais sans l\'ancien journal, impossible à ouvrir</string>
+    <string name="log_share_unreadable">Non partagé : le journal ne s\'ouvre pas pour l\'instant</string>
+    <string name="log_shared_part">L\'ancien journal, impossible à ouvrir, manque dans ce texte</string>
     <string name="log_unreadable">Un journal d\'activité précédent est chiffré et ne peut pas être ouvert sur ce téléphone pour l\'instant. Il est conservé, pas supprimé, et revient tout seul s\'il peut à nouveau être ouvert. Les nouvelles lignes vont dans un nouveau journal. Effacer supprime les deux.</string>
     <string name="log_try_again">Réessayer</string>
     <string name="ch_status">État</string>
