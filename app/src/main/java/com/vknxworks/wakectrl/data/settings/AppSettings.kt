@@ -16,6 +16,9 @@ import com.vknxworks.wakectrl.wake.TimerRule
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -245,6 +248,11 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         hideRecents = this[K.hideRecents] ?: false,
     )
 
+    private val _notSaved = MutableSharedFlow<Unit>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+
+    /** A change that couldn't be saved although the settings can be read: the app says so ([com.vknxworks.wakectrl.ui.components.NotSavedNotice]). */
+    val notSaved: SharedFlow<Unit> = _notSaved
+
     /** Saves a change. False, with nothing changed, when that isn't possible (settings that can't be read, a full storage). */
     suspend fun update(transform: (AppSettings) -> AppSettings): Boolean {
         return try {
@@ -284,6 +292,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
             }
             true
         } catch (e: IOException) {
+            if (!safe.unreadable.value) _notSaved.tryEmit(Unit)
             false
         }
     }

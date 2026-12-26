@@ -50,7 +50,10 @@ fun BackupGroup() {
         if (uri == null) return@rememberLauncherForActivityResult
         scope.launch {
             val ok = try {
-                val settings = c.settings.settingsLoaded().takeIf { it.own } ?: throw IOException("the settings can't be read")
+                val settings = c.settings.settingsLoaded().takeIf { it.own } ?: run {
+                    withContext(Dispatchers.IO) { com.vknxworks.wakectrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
+                    throw IOException("the settings can't be read")
+                }
                 val text = SettingsBackups.export(settings, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
                 withContext(Dispatchers.IO) {
                     context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: throw IOException()

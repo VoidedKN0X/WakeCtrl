@@ -297,7 +297,7 @@
     <string name="lock_reset_keep_confirm">Opnieuw instellen</string>
     <string name="lock_try_again">Opnieuw proberen</string>
     <string name="lock_try_pin">Toch de pincode invoeren</string>
-    <string name="lock_erase_failed">De app-vergrendeling staat nog aan: iets kon niet verwijderd worden. Probeer het opnieuw, of wis de opslag van WakeCtrl in de instellingen van Android.</string>
+    <string name="lock_erase_failed">De vergrendeling staat nog aan: niet alles is gewist. Probeer opnieuw.</string>
     <string name="settings_unreadable">Je instellingen kunnen niet gelezen worden</string>
     <string name="settings_unreadable_restart">Als je een schema of andere automatisering aan had staan, wacht die tot je WakeCtrl opent en de instellingen gelezen kunnen worden. Er is niets verwijderd.</string>
     <string name="settings_unreadable_body">Het bestand met je instellingen is beschadigd of leeg. Er is niets gewijzigd. Zolang het niet gelezen kan worden, gelden de standaardinstellingen, met alles wat iets verbergt of beschermt ingeschakeld, en worden wijzigingen van instellingen niet bewaard.</string>
@@ -308,4 +308,5 @@
     <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard.</string>
     <string name="settings_unreadable_back">Terug</string>
     <string name="settings_unreadable_failed">Dat is niet gelukt.</string>
+    <string name="setting_not_saved">Niet opgeslagen: de opslag is misschien vol.</string>
 </resources>

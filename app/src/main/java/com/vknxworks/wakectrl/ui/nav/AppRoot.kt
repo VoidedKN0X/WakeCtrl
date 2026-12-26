@@ -89,6 +89,7 @@ fun AppRoot() {
     Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground) {
         MainScaffold()
         if (com.vknxworks.wakectrl.ui.lock.AppLock.request == null) com.vknxworks.wakectrl.ui.components.SettingsNotice(androidx.compose.ui.platform.LocalContext.current.container.settings.safe)
+        com.vknxworks.wakectrl.ui.components.NotSavedNotice(androidx.compose.ui.platform.LocalContext.current.container.settings.notSaved)
     }
 }
 

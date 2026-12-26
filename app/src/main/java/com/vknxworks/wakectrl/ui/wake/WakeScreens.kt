@@ -60,6 +60,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -129,6 +130,7 @@ fun reasonLabel(r: Reason): String = stringResource(
 @Composable
 fun WakeScreen() {
     val context = LocalContext.current
+    val texts = LocalResources.current
     val c = context.container
     val scope = rememberCoroutineScope()
     val settings by c.settings.settings.collectAsStateWithLifecycle()
@@ -162,7 +164,7 @@ fun WakeScreen() {
         taps.add(now); taps.removeAll { now - it > 5000 }
         if (taps.size >= 5) { taps.clear(); upEgg.fire(imUp, EggKind.Note) }
         if (!context.hasPermission(Manifest.permission.POST_NOTIFICATIONS)) notifications.launch(Manifest.permission.POST_NOTIFICATIONS)
-        WakeService.send(context, if (status.manual) WakeService.ACTION_OFF else WakeService.ACTION_ON, context.getString(R.string.log_source_app))
+        WakeService.send(context, if (status.manual) WakeService.ACTION_OFF else WakeService.ACTION_ON, texts.getString(R.string.log_source_app))
     }
 
     val page = rememberScrollState()

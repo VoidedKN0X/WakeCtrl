@@ -88,18 +88,18 @@ fun formatMinutes(context: Context, minutes: Int): String {
 }
 
 /** The days of the week in the order the phone's locale starts the week. */
-private fun weekDays(): List<DayOfWeek> {
-    val first = WeekFields.of(Locale.getDefault()).firstDayOfWeek
+private fun weekDays(locale: Locale): List<DayOfWeek> {
+    val first = WeekFields.of(locale).firstDayOfWeek
     return (0 until 7).map { first.plus(it.toLong()) }
 }
 
 @Composable
-private fun daysSummary(days: Set<Int>): String = when {
+private fun daysSummary(days: Set<Int>, locale: Locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]): String = when {
     days.isEmpty() -> stringResource(R.string.schedule_days_none)
     days.size == 7 -> stringResource(R.string.schedule_days_every)
     days == (1..5).toSet() -> stringResource(R.string.schedule_days_weekdays)
     days == setOf(6, 7) -> stringResource(R.string.schedule_days_weekend)
-    else -> weekDays().filter { it.value in days }.joinToString { it.getDisplayName(TextStyle.SHORT, Locale.getDefault()) }
+    else -> weekDays(locale).filter { it.value in days }.joinToString { it.getDisplayName(TextStyle.SHORT, locale) }
 }
 
 @Composable
@@ -219,9 +219,10 @@ fun ScheduleWindowScreen(id: Int) {
             }
             SectionLabel(stringResource(R.string.schedule_days), Modifier.padding(start = 4.dp, top = 8.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                weekDays().forEach { d ->
+                val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+                weekDays(locale).forEach { d ->
                     val on = d.value in days
-                    val full = d.getDisplayName(TextStyle.FULL, Locale.getDefault())
+                    val full = d.getDisplayName(TextStyle.FULL, locale)
                     Box(
                         Modifier.weight(1f).size(44.dp).clip(CtrlShapes.Control)
                             .background(if (on) CtrlColors.Accent else CtrlColors.Surface)
@@ -230,7 +231,7 @@ fun ScheduleWindowScreen(id: Int) {
                             .semantics { contentDescription = full; selected = on },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(d.getDisplayName(TextStyle.NARROW, Locale.getDefault()), style = CtrlType.LabelStrong, color = if (on) CtrlColors.OnAccent else CtrlColors.Text)
+                        Text(d.getDisplayName(TextStyle.NARROW, locale), style = CtrlType.LabelStrong, color = if (on) CtrlColors.OnAccent else CtrlColors.Text)
                     }
                 }
             }

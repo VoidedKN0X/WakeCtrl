@@ -4,6 +4,20 @@ What changed in each WakeCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.4 (2026-12-26)
+
+### Changed
+- **Turning on fingerprint unlock asks for your PIN first.** That way nobody can add their own finger while the app happens to be open. If it is on already, nothing changes.
+
+### Fixed
+- A setting that can't be saved, for example because the phone's storage is full, says so. Before, the switch only jumped back.
+- Turning the lock off is refused when the app locks at that same moment.
+- Back and Cancel no longer leave a PIN page while your PIN is being checked or saved. The page says "Saving…" meanwhile.
+- The PIN keys no longer move when a longer message comes or goes.
+- After a wrong PIN, some of the keys you had pressed lost their background.
+- With the phone on its side, the PIN keys were below the edge of the screen. They now stand beside the dots.
+- When your settings or the log can't be read, saving them to a file leaves no empty file behind.
+
 ## v0.16.3 (2026-12-26)
 
 Checked before this release was published, on a Samsung Galaxy S9, with test copies shrunk like the released ones, without internet. No crash was seen on the screen. By tapping: typing the PIN after updating from 0.16.2, turning the app lock off and on again, and saving and sharing the activity log three times: whole, saved also when Android had ended WakeCtrl behind the file page; with a key that doesn't answer, where WakeCtrl said so, the file stayed empty and nothing was shared; and with an earlier log kept aside, where the message said that it is missing. After "Forgot PIN?" the log and its key were gone, and a new line stayed after a restart. Sharing went as far as Android's list of apps. The key that doesn't answer and the lost key were made with test commands. Not seen: automations at their time, a full phone, a phone that really lost its key, a real fingerprint, and the reset with a real screen lock.

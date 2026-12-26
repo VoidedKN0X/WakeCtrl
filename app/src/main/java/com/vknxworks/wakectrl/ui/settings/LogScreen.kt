@@ -73,6 +73,7 @@ fun LogScreen() {
             // Read now, not when the button was tapped: Android may have ended WakeCtrl behind its file page.
             val log = ActivityLog.forExport()
             if (log == null) {
+                withContext(Dispatchers.IO) { com.vknxworks.wakectrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
                 Toast.makeText(context, R.string.log_save_unreadable, Toast.LENGTH_LONG).show()
                 return@launch
             }

@@ -39,6 +39,7 @@
     <string name="lock_enter_pin">Voer je pincode in</string>
     <string name="lock_pin_required">Voer je pincode in. Die is nodig na een herstart en om de 72 uur.</string>
     <string name="lock_wrong_pin">Verkeerde pincode</string>
+    <string name="lock_saving">Opslaan…</string>
     <string name="lock_too_many">Te veel pogingen. Probeer opnieuw over %1$d s</string>
     <string name="lock_forgot">Pincode vergeten?</string>
     <string name="lock_forgot_title">Je pincode vergeten?</string>
