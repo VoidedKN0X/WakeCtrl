@@ -8,6 +8,7 @@ import com.vknxworks.wakectrl.ui.theme.EggKind
 import com.vknxworks.wakectrl.ui.theme.rememberEgg
 
 import com.vknxworks.wakectrl.ui.theme.PulseRingHero
+import android.annotation.SuppressLint
 import android.Manifest
 import android.bluetooth.BluetoothManager
 import android.content.Intent
@@ -440,7 +441,8 @@ fun AppPickerScreen() {
     }
 }
 
-/** Pick the Bluetooth devices that keep the screen on while connected (BTWake). */
+/** Pick the Bluetooth devices that keep the screen on while connected (BTWake). Opened once the permission is given; without it the list is empty. */
+@SuppressLint("MissingPermission")
 @Composable
 fun DevicePickerScreen() {
     val context = LocalContext.current
