@@ -48,15 +48,12 @@ fun BackupGroup() {
 
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
+        c.appScope.launch(Dispatchers.Main) {
             val ok = try {
-                val settings = c.settings.settingsLoaded().takeIf { it.own } ?: run {
-                    withContext(Dispatchers.IO) { com.vknxworks.wakectrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
-                    throw IOException("the settings can't be read")
-                }
+                val settings = c.settings.settingsLoaded().takeIf { it.own } ?: throw IOException("the settings can't be read")
                 val text = SettingsBackups.export(settings, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString())
                 withContext(Dispatchers.IO) {
-                    context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: throw IOException()
+                    com.vknxworks.wakectrl.data.ChosenFile.write(context.contentResolver, uri) { it.write(text.toByteArray(Charsets.UTF_8)) }
                 }
                 true
             } catch (e: CancellationException) {
@@ -64,6 +61,8 @@ fun BackupGroup() {
             } catch (_: Exception) {
                 false
             }
+            // Nothing got as far as the file: a new one is still empty then.
+            if (!ok) withContext(Dispatchers.IO) { com.vknxworks.wakectrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
             Toast.makeText(context, if (ok) R.string.backup_saved else R.string.backup_save_failed, Toast.LENGTH_LONG).show()
         }
     }

@@ -46,6 +46,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.vknxworks.wakectrl.R
+import com.vknxworks.wakectrl.container
 import com.vknxworks.wakectrl.ui.components.CtrlSecondaryButton
 import com.vknxworks.wakectrl.ui.components.CtrlSquareButton
 import com.vknxworks.wakectrl.ui.components.MessageView
@@ -69,7 +70,7 @@ fun LogScreen() {
     // The log leaves the phone only when you ask: as a text file where you choose, or through Android's share sheet.
     val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
-        scope.launch {
+        context.container.appScope.launch(Dispatchers.Main) {
             // Read now, not when the button was tapped: Android may have ended WakeCtrl behind its file page.
             val log = ActivityLog.forExport()
             if (log == null) {
@@ -77,10 +78,10 @@ fun LogScreen() {
                 Toast.makeText(context, R.string.log_save_unreadable, Toast.LENGTH_LONG).show()
                 return@launch
             }
-            val text = LogExport.text(log.lines, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE)
             val ok = try {
+                val text = LogExport.text(log.lines, BuildConfig.VERSION_NAME, Build.VERSION.RELEASE)
                 withContext(Dispatchers.IO) {
-                    context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) } ?: throw IOException()
+                    com.vknxworks.wakectrl.data.ChosenFile.write(context.contentResolver, uri) { it.write(text.toByteArray(Charsets.UTF_8)) }
                 }
                 true
             } catch (e: CancellationException) {
@@ -88,6 +89,8 @@ fun LogScreen() {
             } catch (_: Exception) {
                 false
             }
+            // Nothing got as far as the file: a new one is still empty then.
+            if (!ok) withContext(Dispatchers.IO) { com.vknxworks.wakectrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
             Toast.makeText(context, if (!ok) R.string.log_save_failed else if (log.missing) R.string.log_saved_part else R.string.log_saved, Toast.LENGTH_LONG).show()
         }
     }
