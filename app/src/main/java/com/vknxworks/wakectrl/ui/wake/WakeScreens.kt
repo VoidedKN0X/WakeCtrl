@@ -441,7 +441,8 @@ fun AppPickerScreen() {
     }
 }
 
-/** Pick the Bluetooth devices that keep the screen on while connected (BTWake). Opened once the permission is given; without it the list is empty. */
+/** Pick the Bluetooth devices that keep the screen on while connected (BTWake). */
+// Both ways here (the row, and the answer to Android's question) check BLUETOOTH_CONNECT first; without it the list is empty.
 @SuppressLint("MissingPermission")
 @Composable
 fun DevicePickerScreen() {
