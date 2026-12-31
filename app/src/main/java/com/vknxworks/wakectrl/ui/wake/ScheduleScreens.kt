@@ -27,8 +27,10 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDefaults
+import androidx.compose.material3.TimePickerLayoutType
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -70,12 +72,12 @@ import com.vknxworks.wakectrl.ui.theme.Gutter
 import com.vknxworks.wakectrl.wake.ScheduleAlarm
 import com.vknxworks.wakectrl.wake.ScheduleMath
 import com.vknxworks.wakectrl.wake.ScheduleWindow
-import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalTime
 import java.time.format.TextStyle
 import java.time.temporal.WeekFields
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 /** "08:00" or "8:00 AM", following the phone's 12/24-hour setting. */
 fun formatMinutes(context: Context, minutes: Int): String {
@@ -247,24 +249,24 @@ fun ScheduleWindowScreen(id: Int) {
             onDismissRequest = { picking = null },
             title = { Text(stringResource(if (which == 0) R.string.schedule_start else R.string.schedule_end)) },
             text = {
-                TimePicker(
-                    state = state,
-                    colors = TimePickerDefaults.colors(
-                        clockDialColor = CtrlColors.Background,
-                        selectorColor = CtrlColors.Accent,
-                        containerColor = CtrlColors.Surface,
-                        clockDialSelectedContentColor = CtrlColors.OnAccent,
-                        clockDialUnselectedContentColor = CtrlColors.Text,
-                        periodSelectorSelectedContainerColor = CtrlColors.Accent,
-                        periodSelectorSelectedContentColor = CtrlColors.OnAccent,
-                        periodSelectorUnselectedContentColor = CtrlColors.Text,
-                        periodSelectorBorderColor = CtrlColors.ControlOutline,
-                        timeSelectorSelectedContainerColor = CtrlColors.Accent,
-                        timeSelectorSelectedContentColor = CtrlColors.OnAccent,
-                        timeSelectorUnselectedContainerColor = CtrlColors.Background,
-                        timeSelectorUnselectedContentColor = CtrlColors.Text,
-                    ),
+                val colors = TimePickerDefaults.colors(
+                    clockDialColor = CtrlColors.Background,
+                    selectorColor = CtrlColors.Accent,
+                    containerColor = CtrlColors.Surface,
+                    clockDialSelectedContentColor = CtrlColors.OnAccent,
+                    clockDialUnselectedContentColor = CtrlColors.Text,
+                    periodSelectorSelectedContainerColor = CtrlColors.Accent,
+                    periodSelectorSelectedContentColor = CtrlColors.OnAccent,
+                    periodSelectorUnselectedContentColor = CtrlColors.Text,
+                    periodSelectorBorderColor = CtrlColors.ControlOutline,
+                    timeSelectorSelectedContainerColor = CtrlColors.Accent,
+                    timeSelectorSelectedContentColor = CtrlColors.OnAccent,
+                    timeSelectorUnselectedContainerColor = CtrlColors.Background,
+                    timeSelectorUnselectedContentColor = CtrlColors.Text,
                 )
+                // A clock doesn't fit a low window (a phone on its side), and a swipe on it turns its hand instead of the page: there the time is typed.
+                val low = with(androidx.compose.ui.platform.LocalDensity.current) { androidx.compose.ui.platform.LocalWindowInfo.current.containerSize.height.toDp() } < 480.dp
+                if (low) TimeInput(state, colors = colors) else TimePicker(state, colors = colors, layoutType = TimePickerLayoutType.Vertical)
             },
             confirmButton = {
                 TextButton(onClick = {

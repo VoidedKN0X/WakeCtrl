@@ -26,6 +26,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -162,16 +164,18 @@ fun LogScreen() {
 @Composable
 private fun ExportSheet(onDismiss: () -> Unit, onSave: () -> Unit, onShare: () -> Unit) {
     CtrlBottomSheet(onDismissRequest = onDismiss) {
-        Text(stringResource(R.string.log_export), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
-        Text(
-            stringResource(R.string.log_export_note),
-            style = MaterialTheme.typography.bodySmall,
-            color = CtrlColors.Muted,
-            modifier = Modifier.padding(horizontal = 24.dp),
-        )
-        Column(Modifier.navigationBarsPadding().padding(vertical = 8.dp)) {
-            GroupRow(stringResource(R.string.log_export_save), stringResource(R.string.log_export_save_sub), icon = Icons.Outlined.SaveAlt, onClick = onSave)
-            GroupRow(stringResource(R.string.log_export_share), stringResource(R.string.log_export_share_sub), icon = Icons.Outlined.Share, onClick = onShare)
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            Text(stringResource(R.string.log_export), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+            Text(
+                stringResource(R.string.log_export_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = CtrlColors.Muted,
+                modifier = Modifier.padding(horizontal = 24.dp),
+            )
+            Column(Modifier.navigationBarsPadding().padding(vertical = 8.dp)) {
+                GroupRow(stringResource(R.string.log_export_save), stringResource(R.string.log_export_save_sub), icon = Icons.Outlined.SaveAlt, onClick = onSave)
+                GroupRow(stringResource(R.string.log_export_share), stringResource(R.string.log_export_share_sub), icon = Icons.Outlined.Share, onClick = onShare)
+            }
         }
     }
 }
