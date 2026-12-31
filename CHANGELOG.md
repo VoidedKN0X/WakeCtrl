@@ -6,9 +6,11 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.16.5 (2026-12-31)
 
+Checked before this release was published, with builds shrunk like the released one that had no network permission, and without a crash. **On a Samsung Galaxy S9:** updated from 0.16.4 with the app lock on, where a wrong PIN was refused, the right one opened the app and the settings were kept; "Forgot PIN?" read to its end in German with the largest text, upright and on its side, and left with "Cancel"; and the app lock turned off and on again, with a restart after each. **On an Android emulator:** "Forgot PIN?" in German, English, Dutch and French with the largest text, upright and on its side, to its last word; a question with a field and the keyboard open: the typed text stayed in sight with normal and with the largest text, upright and on its side, also when the phone was turned, and "Save" saved it; the time of a time window typed on its side, in English and in German with the largest text; all settings and the switches for the automations changed and still there after a new start; the timer, the lengths of the tile and a time window too, which was made and changed again; the settings file saved and read into a new installation; the panel for the log in German with the largest text on its side, to its last button, and the log saved from it to a file, which was read; the search under "Choose apps" typed with the keyboard open. **Not tried:** waking a phone for hours, and a real finger.
+
 ### Fixed
 - **With large text or the phone on its side, a question uses more of the screen and scrolls as a whole,** so that a long one can be read to its end. Buttons that don't fit beside each other stand under each other.
-- **With the phone on its side, the panel for saving or sharing the log scrolls to its last line.**
+- With the phone on its side and with large text, the panel for saving or sharing the log can be scrolled to its last line.
 - With the phone on its side, a time is typed instead of set on a clock, which didn't fit the screen.
 - With large text, titles get more lines instead of ending in dots.
 - **While you type in a question, the field stays in sight and the buttons come right after it.** Before, they were behind the keyboard, with large text and with the phone on its side.
