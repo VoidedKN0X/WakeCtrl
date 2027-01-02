@@ -4,6 +4,13 @@ What changed in each WakeCtrl release. Every release on the [Releases page](http
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.16.6 (2027-01-01)
+
+Checked before this release was published, without anything set up in the app, with builds that can't use the network and are shrunk like the released one, and without a crash. **On a Samsung Galaxy S9:** updated from 0.16.5 with the app lock on, where a wrong PIN was refused and the right one opened the app. Also there: the list "Brightness while on", in six text sizes on its side and in three upright: opened, an entry tapped, scrolled to its last line and closed with Back. Not tried: a real fingerprint.
+
+### Fixed
+- **A panel that fills almost the whole screen reacts to taps.** In two of the Ctrl apps, such a panel took no tap and didn't close with Back, with the phone on its side or with large text. WakeCtrl has the same kind of panel; a narrow strip above it stays free now.
+
 ## v0.16.5 (2026-12-31)
 
 Checked before this release was published, with builds shrunk like the released one that had no network permission, and without a crash. **On a Samsung Galaxy S9:** updated from 0.16.4 with the app lock on, where a wrong PIN was refused, the right one opened the app and the settings were kept; "Forgot PIN?" read to its end in German with the largest text, upright and on its side, and left with "Cancel"; and the app lock turned off and on again, with a restart after each. **On an Android emulator:** "Forgot PIN?" in German, English, Dutch and French with the largest text, upright and on its side, to its last word; a question with a field and the keyboard open: the typed text stayed in sight with normal and with the largest text, upright and on its side, also when the phone was turned, and "Save" saved it; the time of a time window typed on its side, in English and in German with the largest text; all settings and the switches for the automations changed and still there after a new start; the timer, the lengths of the tile and a time window too, which was made and changed again; the settings file saved and read into a new installation; the panel for the log in German with the largest text on its side, to its last button, and the log saved from it to a file, which was read; the search under "Choose apps" typed with the keyboard open. **Not tried:** waking a phone for hours, and a real finger.
